@@ -26,7 +26,7 @@ import java.util.Arrays;
 import java.util.Objects;
 
 public class Main {
-    static void main() {
+    public static void main(String[] args) {
         Product product1 = new Product(1, "Nokia 3970", 3990, "mobile phone");
         Product product2 = new Product(2, "Sony G100", 10300, "mobile phone");
         Product product3 = new Product(3, "Samsung Galaxy a30", 18300, "mobile phone");
@@ -51,7 +51,7 @@ public class Main {
         Order order1 = new Order("Вася Пупкин", new Product[]{product1, product2, product3, product4, product5});
         Order order2 = new Order("Вася Пупкин", new Product[]{product1, product2, product3, product4, product5});
         Order order3 = new Order("Кукушкин Василий", new Product[]{product6, product7, product8, product9, product10});
-        Order order4 = new Order("Вася Пупкин", new Product[]{product1, new Product(), product3, product4, product5});
+        Order order4 = new Order("Вася Пупкин", new Product[]{product1, new Product(), product3, product4, product5});          //Из-за отсутствия значения по-умолчанию в полях типов, не допускающих значение null получаем NullException
         Order order5 = new Order("Вася Пупкин", new Product[]{product1, product2, null, product4, product5});
         Order order6 = new Order("Джон Сноу", new Product[]{product1, product2, null, product4, product5});
         System.out.println(order1.toString());
