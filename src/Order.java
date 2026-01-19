@@ -41,23 +41,29 @@ public class Order {
         if (!Objects.equals(order.customer, this.customer)) {                        //Проверка на равенство покупателя
             return false;
         }
+        if(this.basket == null && order.basket == null){
+            return true;
+        }
         if (this.basket.length != order.basket.length) {                              //Проверка на равенство длинны массивов списков покупок
             return false;
         }
-        int i = 0;
-        for (; i < this.basket.length; i++) {
-            if (this.basket[i] == null || this.basket[i].getName().isEmpty() || this.basket[i].getCategory().isEmpty()) {        //Проверка на null или пустые строки в критичных полях товара Product первого чека
-                //System.out.println(String.format("Товар под номером %d в чеке 1 покупателя %s содержит Null или недопустимые значения", i + 1, this.customer));
+        for (int i = 0; i < this.basket.length; i++) {
+            if(this.basket[i] == null && order.basket[i] == null){
+                continue;
+            }
+            if((this.basket[i] == null && order.basket[i] != null) || (this.basket[i] != null && order.basket[i] == null)){
                 return false;
             }
-            if (order.basket[i] == null || order.basket[i].getName().isEmpty() || order.basket[i].getCategory().isEmpty()) {     //Проверка на null или пустые строки в критичных полях товаров Product второго чека
-                //System.out.println(String.format("Товар под номером %d в чеке 2 покупателя %s содержит Null или недопустимые значения", i + 1, order.customer));
+            if((this.basket[i].getName().isEmpty() && !order.basket[i].getName().isEmpty()) || (!this.basket[i].getName().isEmpty() && order.basket[i].getName().isEmpty())){
+                return false;
+            }
+            if((this.basket[i].getCategory().isEmpty() && !order.basket[i].getCategory().isEmpty()) || (!this.basket[i].getCategory().isEmpty() && order.basket[i].getCategory().isEmpty())){
                 return false;
             }
             if (!this.basket[i].equals(order.basket[i])) {         //Поэлементное сравнение списков товаров в чеке
                 return false;
             }
         }
-        return i == this.basket.length;                          //Проверка, что цикл дошел до последнего элемента
+        return true;
     }
 }
